@@ -1,0 +1,700 @@
+[
+  {
+    "title": "Create the repo structure",
+    "milestone": "M0",
+    "labels": [
+      "infra"
+    ],
+    "assignees": [
+      "Ceca-beep"
+    ],
+    "goal": "Give every part of the project a clear place and owner.",
+    "criteria": [
+      "`platform/`, `pipeline/`, `research/`, `configs/` and `docs/` exist"
+    ],
+    "proposed": [
+      "Each folder has a short README saying what belongs there and who owns it"
+    ],
+    "sources": {
+      "Roadmap: M0": "roadmap.md#phase-1-foundations-in-parallel"
+    }
+  },
+  {
+    "title": "Set branch and PR rules, issue templates and labels",
+    "milestone": "M0",
+    "labels": [
+      "infra"
+    ],
+    "assignees": [
+      "Ceca-beep"
+    ],
+    "goal": "Agree how work moves from an issue to `main`.",
+    "criteria": [
+      "Branch and PR rules are written down",
+      "Issue templates exist",
+      "The labels step-1, step-2, platform, research and data exist"
+    ],
+    "proposed": [
+      "The labels pipeline, infra, bug and question exist",
+      "A PR template with a checklist exists"
+    ],
+    "sources": {
+      "Roadmap: M0": "roadmap.md#phase-1-foundations-in-parallel"
+    }
+  },
+  {
+    "title": "Add .gitignore and the data location convention",
+    "milestone": "M0",
+    "labels": [
+      "infra",
+      "data"
+    ],
+    "assignees": [
+      "Ceca-beep"
+    ],
+    "added": true,
+    "goal": "Keep videos and model weights out of git, and make it clear where data lives.",
+    "criteria": [
+      "Videos and model weights are ignored by git",
+      "A written convention says where data lives",
+      "The GDPR rule is documented: no unblurred frames are published"
+    ],
+    "sources": {
+      "Roadmap: M0": "roadmap.md#phase-1-foundations-in-parallel",
+      "Roadmap: Decisions to make": "roadmap.md#decisions-to-make"
+    }
+  },
+  {
+    "title": "Write CLAUDE.md and the shared agent rules",
+    "milestone": "M0",
+    "labels": [
+      "infra"
+    ],
+    "assignees": [
+      "Ceca-beep"
+    ],
+    "added": true,
+    "goal": "Give Claude Code and the orchestrated agents the same project rules.",
+    "criteria": [
+      "`CLAUDE.md` exists for Claude Code",
+      "The agent rules cover file ownership, briefs and reports"
+    ],
+    "proposed": [
+      "Both teammates have agreed to the agent rules"
+    ],
+    "questions": [
+      "Where do brief and report files live, and what format do they use?"
+    ],
+    "sources": {
+      "Roadmap: M0": "roadmap.md#phase-1-foundations-in-parallel"
+    }
+  },
+  {
+    "title": "Set up basic CI: lint + tests on every PR",
+    "milestone": "M0",
+    "labels": [
+      "infra"
+    ],
+    "assignees": [
+      "Ceca-beep"
+    ],
+    "added": true,
+    "goal": "Catch broken code before it reaches `main`.",
+    "criteria": [
+      "Lint and tests run on every PR"
+    ],
+    "proposed": [
+      "ruff and pytest pass with one placeholder test"
+    ],
+    "sources": {
+      "Roadmap: M0": "roadmap.md#phase-1-foundations-in-parallel"
+    }
+  },
+  {
+    "title": "Research existing commercial and open-source counting tools",
+    "milestone": "M1",
+    "labels": [
+      "research"
+    ],
+    "goal": "Learn what already exists before building our own.",
+    "criteria": [
+      "Covers commercial traffic-video analytics products and open-source counting projects",
+      "For each tool: what it counts, its claimed accuracy and its pricing"
+    ],
+    "proposed": [
+      "Written up in `research/` with cited sources"
+    ],
+    "sources": {
+      "Roadmap: M1": "roadmap.md#phase-1-foundations-in-parallel"
+    }
+  },
+  {
+    "title": "Research strategies for the research plugin and agent orchestration",
+    "milestone": "M1",
+    "labels": [
+      "research"
+    ],
+    "goal": "Choose how the research plugin and the orchestrator with its worker agents will work.",
+    "criteria": [
+      "Covers strategies for both the research plugin and agent orchestration"
+    ],
+    "proposed": [
+      "Ends with a recommendation in `research/`"
+    ],
+    "questions": [
+      "What exactly should the research plugin do? The docs name it but don't define it."
+    ],
+    "sources": {
+      "Roadmap: M1": "roadmap.md#phase-1-foundations-in-parallel",
+      "Roadmap: Setup": "roadmap.md#setup"
+    }
+  },
+  {
+    "title": "Review public datasets and their licenses",
+    "milestone": "M1",
+    "labels": [
+      "research",
+      "data"
+    ],
+    "goal": "Know which datasets we can use, and for what.",
+    "criteria": [
+      "Covers VisDrone, inD, MIO-TCD and Kaggle sets",
+      "Each license is checked, including whether it allows commercial use"
+    ],
+    "proposed": [
+      "Written up in `research/` with cited sources"
+    ],
+    "sources": {
+      "Roadmap: M1": "roadmap.md#phase-1-foundations-in-parallel",
+      "Technical Plan: Public datasets": "technical-plan.md#public-datasets",
+      "Roadmap: Decisions to make": "roadmap.md#decisions-to-make"
+    }
+  },
+  {
+    "title": "Compare nadir vs oblique camera angles from the literature",
+    "milestone": "M1",
+    "labels": [
+      "research"
+    ],
+    "added": true,
+    "goal": "Give the engineer a first answer on which camera angle works better. M4 then measures it on the two videos.",
+    "criteria": [
+      "Compares nadir and oblique views using published results"
+    ],
+    "proposed": [
+      "Covers both detection and telling vehicle categories apart",
+      "Written up in `research/` with cited sources"
+    ],
+    "sources": {
+      "Roadmap: M1": "roadmap.md#phase-1-foundations-in-parallel"
+    }
+  },
+  {
+    "title": "Upload a video and show the job status",
+    "milestone": "M2",
+    "labels": [
+      "platform"
+    ],
+    "assignees": [
+      "Ceca-beep"
+    ],
+    "goal": "Let a user upload a video and follow its processing, which takes minutes for real videos.",
+    "criteria": [
+      "A video can be uploaded",
+      "Processing runs in the background",
+      "The job status is visible"
+    ],
+    "proposed": [
+      "A failed job shows an error",
+      "Uploaded videos are stored outside git"
+    ],
+    "sources": {
+      "Roadmap: M2": "roadmap.md#phase-1-foundations-in-parallel"
+    }
+  },
+  {
+    "title": "Build the results page: movement × category and hourly counts",
+    "milestone": "M2",
+    "labels": [
+      "platform",
+      "step-1",
+      "step-2"
+    ],
+    "assignees": [
+      "Ceca-beep"
+    ],
+    "goal": "Show the counts for both steps.",
+    "criteria": [
+      "Shows a table of the six movements × category",
+      "Shows hourly counts per direction"
+    ],
+    "proposed": [
+      "Counts are computed from the event log",
+      "Mock data is labelled as mock"
+    ],
+    "questions": [
+      "Do the 12 template categories also apply to step 2? The engineer still needs to confirm."
+    ],
+    "sources": {
+      "Roadmap: M2": "roadmap.md#phase-1-foundations-in-parallel",
+      "Requirements: Step 1": "requirements.md#step-1-peak-hour-from-a-24-hour-count",
+      "Requirements: Step 2": "requirements.md#step-2-turning-movement-counts-at-the-t-intersection"
+    }
+  },
+  {
+    "title": "Export CSV and Excel in the Raport_zilnic layout",
+    "milestone": "M2",
+    "labels": [
+      "platform",
+      "step-1"
+    ],
+    "assignees": [
+      "Ceca-beep"
+    ],
+    "goal": "Let the user download the counts in the engineer's format.",
+    "criteria": [
+      "CSV export works",
+      "Excel export fills a copy of `Raport_zilnic.xlsx` and never rebuilds it",
+      "The pictograms, SUM formulas and Romanian category names are kept"
+    ],
+    "proposed": [
+      "A test confirms that the pictograms in rows 4–5 are still in the output file. Saving with openpyxl 3.1.5 removes them, even on a copy"
+    ],
+    "questions": [
+      "How should the six movements of step 2 fit a template with two sheets?"
+    ],
+    "sources": {
+      "Roadmap: M2": "roadmap.md#phase-1-foundations-in-parallel",
+      "Requirements: Output format": "requirements.md#output-format-raport_zilnicxlsx"
+    }
+  },
+  {
+    "title": "Define the event-log and site-config schemas first",
+    "milestone": "M2",
+    "labels": [
+      "platform",
+      "pipeline",
+      "step-1",
+      "step-2"
+    ],
+    "assignees": [
+      "Ceca-beep"
+    ],
+    "added": true,
+    "goal": "Fix the two contracts first, so the mock pipeline can be swapped for the real one without changing the platform.",
+    "criteria": [
+      "The event log has one row per vehicle: id, time, category, from, to",
+      "The site config covers lines, zones, leg names and the class map"
+    ],
+    "proposed": [
+      "Both schemas are documented, with one example each",
+      "Both teammates have agreed to them"
+    ],
+    "questions": [
+      "How does a step 1 line crossing (direction 1 or 2) fill the from and to fields?"
+    ],
+    "sources": {
+      "Roadmap: M2": "roadmap.md#phase-1-foundations-in-parallel",
+      "Technical Plan: Architecture": "technical-plan.md#architecture"
+    }
+  },
+  {
+    "title": "Hand-count one video into the ground-truth sheet",
+    "milestone": "M3",
+    "labels": [
+      "data",
+      "step-1",
+      "step-2"
+    ],
+    "added": true,
+    "goal": "Create the reference that every pipeline run is measured against.",
+    "criteria": [
+      "One row per vehicle: time in video, category, from, to",
+      "Gives both the step 2 movement totals and the step 1 reference at a counting line"
+    ],
+    "proposed": [
+      "Unclear vehicles are noted instead of guessed"
+    ],
+    "questions": [
+      "Were the two videos filmed at the same time? If not, each one needs its own hand count."
+    ],
+    "sources": {
+      "Roadmap: M3": "roadmap.md#phase-2-the-pipeline",
+      "Technical Plan: Ground truth": "technical-plan.md#ground-truth-one-manual-count-for-both-steps"
+    }
+  },
+  {
+    "title": "Write the scoring script: error per movement and category",
+    "milestone": "M3",
+    "labels": [
+      "pipeline",
+      "step-1",
+      "step-2"
+    ],
+    "added": true,
+    "goal": "Make it possible to tell whether a change in M4–M6 made things better or worse.",
+    "criteria": [
+      "Reports the count error per movement and category",
+      "Works on any pipeline run"
+    ],
+    "proposed": [
+      "Takes an event log and the ground-truth sheet as input",
+      "Has tests with a small made-up example"
+    ],
+    "sources": {
+      "Roadmap: M3": "roadmap.md#phase-2-the-pipeline",
+      "Technical Plan: Ground truth": "technical-plan.md#ground-truth-one-manual-count-for-both-steps"
+    }
+  },
+  {
+    "title": "Run pretrained YOLO + tracker on both videos",
+    "milestone": "M4",
+    "labels": [
+      "pipeline"
+    ],
+    "goal": "Get a baseline without any training.",
+    "criteria": [
+      "Pretrained YOLO and a tracker run on the nadir and the oblique video"
+    ],
+    "proposed": [
+      "Model, tracker and settings are recorded for each run"
+    ],
+    "sources": {
+      "Roadmap: M4": "roadmap.md#phase-2-the-pipeline",
+      "Technical Plan: Technologies": "technical-plan.md#technologies",
+      "Technical Plan: Plan": "technical-plan.md#plan"
+    }
+  },
+  {
+    "title": "Generate a review video with boxes and track IDs",
+    "milestone": "M4",
+    "labels": [
+      "pipeline"
+    ],
+    "goal": "Make errors easy to spot by eye.",
+    "criteria": [
+      "The review video shows boxes and track IDs"
+    ],
+    "proposed": [
+      "Review videos stay out of git"
+    ],
+    "sources": {
+      "Roadmap: M4": "roadmap.md#phase-2-the-pipeline",
+      "Technical Plan: Architecture": "technical-plan.md#architecture"
+    }
+  },
+  {
+    "title": "Measure missed and duplicated vehicles; compare nadir vs oblique",
+    "milestone": "M4",
+    "labels": [
+      "pipeline",
+      "research"
+    ],
+    "goal": "Answer the engineer's camera-angle question with real error numbers.",
+    "criteria": [
+      "Missed and duplicated vehicles are counted for each video",
+      "Nadir and oblique are compared"
+    ],
+    "proposed": [
+      "Uses the M3 hand count as reference"
+    ],
+    "questions": [
+      "Were the two videos filmed at the same time? If not, each one needs its own hand count."
+    ],
+    "sources": {
+      "Roadmap: M4": "roadmap.md#phase-2-the-pipeline",
+      "Technical Plan: Plan": "technical-plan.md#plan"
+    }
+  },
+  {
+    "title": "Map the 12 template categories to what the detector can see",
+    "milestone": "M5",
+    "labels": [
+      "pipeline",
+      "research"
+    ],
+    "goal": "Connect the detector's classes to the engineer's categories.",
+    "criteria": [
+      "All 12 categories are covered"
+    ],
+    "proposed": [
+      "Categories that depend on axles, mass or seats are marked, with how each is handled",
+      "The class map lives in the site config"
+    ],
+    "sources": {
+      "Roadmap: M5": "roadmap.md#phase-2-the-pipeline",
+      "Requirements: Output format": "requirements.md#output-format-raport_zilnicxlsx"
+    }
+  },
+  {
+    "title": "Fine-tune the detector where needed",
+    "milestone": "M5",
+    "labels": [
+      "pipeline",
+      "data"
+    ],
+    "goal": "Improve the detector only where measured errors show it's needed.",
+    "criteria": [
+      "Candidate data: VisDrone, and a few hundred labelled frames from the engineer's footage"
+    ],
+    "proposed": [
+      "The errors that justify fine-tuning are written down first",
+      "Scores before and after are compared on footage not used for training"
+    ],
+    "questions": [
+      "Will the engineer's company use the system commercially? The YOLO and dataset licenses must be settled before M5."
+    ],
+    "sources": {
+      "Roadmap: M5": "roadmap.md#phase-2-the-pipeline",
+      "Technical Plan: Plan": "technical-plan.md#plan",
+      "Roadmap: Decisions to make": "roadmap.md#decisions-to-make"
+    }
+  },
+  {
+    "title": "Add a \"flag for manual review\" path for rare classes",
+    "milestone": "M5",
+    "labels": [
+      "pipeline"
+    ],
+    "goal": "Handle classes that are too rare to train on.",
+    "criteria": [
+      "Tractors, animal-drawn vehicles and trailers can be flagged for manual review"
+    ],
+    "proposed": [
+      "Flagged vehicles are visible to the reviewer and not silently counted as another category"
+    ],
+    "sources": {
+      "Roadmap: M5": "roadmap.md#phase-2-the-pipeline",
+      "Technical Plan: Public datasets": "technical-plan.md#public-datasets"
+    }
+  },
+  {
+    "title": "Step 2: count movements with entry/exit zones",
+    "milestone": "M6",
+    "labels": [
+      "pipeline",
+      "step-2"
+    ],
+    "goal": "Turn each track into one of the six movements.",
+    "criteria": [
+      "Entry and exit zones give left, right or straight per approach",
+      "All six movements are supported"
+    ],
+    "proposed": [
+      "Each vehicle is counted once",
+      "Scored against the M3 hand count"
+    ],
+    "sources": {
+      "Roadmap: M6": "roadmap.md#phase-2-the-pipeline",
+      "Requirements: Step 2": "requirements.md#step-2-turning-movement-counts-at-the-t-intersection",
+      "Technical Plan: Architecture": "technical-plan.md#architecture"
+    }
+  },
+  {
+    "title": "Step 1: count with a line: direction, intervals, peak hour",
+    "milestone": "M6",
+    "labels": [
+      "pipeline",
+      "step-1"
+    ],
+    "goal": "Count vehicles crossing a line and find the busiest hour.",
+    "criteria": [
+      "Each vehicle is counted once, when it crosses the line",
+      "Gives direction and time interval",
+      "The peak is the interval with the highest total for both directions combined"
+    ],
+    "proposed": [
+      "On the engineer's sample numbers, the peak-hour logic gives 13–14 with 823 vehicles"
+    ],
+    "sources": {
+      "Roadmap: M6": "roadmap.md#phase-2-the-pipeline",
+      "Requirements: Step 1": "requirements.md#step-1-peak-hour-from-a-24-hour-count",
+      "Technical Plan: Ground truth": "technical-plan.md#ground-truth-one-manual-count-for-both-steps"
+    }
+  },
+  {
+    "title": "Load zones and lines from the site config",
+    "milestone": "M6",
+    "labels": [
+      "pipeline",
+      "step-1",
+      "step-2"
+    ],
+    "goal": "Make a new intersection need a new config, not new code.",
+    "criteria": [
+      "Zones and lines come from the site config, not code"
+    ],
+    "proposed": [
+      "An invalid config fails with a clear error"
+    ],
+    "sources": {
+      "Roadmap: M6": "roadmap.md#phase-2-the-pipeline",
+      "Technical Plan: Architecture": "technical-plan.md#architecture"
+    }
+  },
+  {
+    "title": "Fill a copy of Raport_zilnic.xlsx from the event log",
+    "milestone": "M7",
+    "labels": [
+      "pipeline",
+      "step-1"
+    ],
+    "added": true,
+    "goal": "Produce the engineer's report from real counts.",
+    "criteria": [
+      "Fills a copy of the template from the event log",
+      "The pictograms are kept"
+    ],
+    "proposed": [
+      "A test confirms that the pictograms in rows 4–5 are still in the output file. Saving with openpyxl 3.1.5 removes them, even on a copy",
+      "The SUM formulas still work, and the file opens in Excel without a repair message"
+    ],
+    "sources": {
+      "Roadmap: M7": "roadmap.md#phase-2-the-pipeline",
+      "Requirements: Output format": "requirements.md#output-format-raport_zilnicxlsx",
+      "Requirements: Step 1": "requirements.md#step-1-peak-hour-from-a-24-hour-count"
+    }
+  },
+  {
+    "title": "Replace the platform's mock data with the real pipeline",
+    "milestone": "M7",
+    "labels": [
+      "platform",
+      "pipeline"
+    ],
+    "added": true,
+    "goal": "Connect the platform to the real pipeline.",
+    "criteria": [
+      "The platform shows results from the real pipeline instead of mock data"
+    ],
+    "proposed": [
+      "The event-log and site-config schemas don't need to change",
+      "Tested from upload to export on one of the two videos"
+    ],
+    "sources": {
+      "Roadmap: M7": "roadmap.md#phase-2-the-pipeline",
+      "Technical Plan: Architecture": "technical-plan.md#architecture"
+    }
+  },
+  {
+    "title": "Find and test public data for fine-tuning",
+    "milestone": "M8",
+    "labels": [
+      "data",
+      "research"
+    ],
+    "goal": "Find data that actually helps the detector.",
+    "criteria": [
+      "Covers image datasets and Kaggle sets",
+      "Candidates are tested, not only listed"
+    ],
+    "proposed": [
+      "The license of each dataset used is recorded"
+    ],
+    "sources": {
+      "Roadmap: M8": "roadmap.md#phase-3-data-and-scale",
+      "Technical Plan: Public datasets": "technical-plan.md#public-datasets",
+      "Roadmap: Decisions to make": "roadmap.md#decisions-to-make"
+    }
+  },
+  {
+    "title": "Write a filming spec for the engineer (send early)",
+    "milestone": "M8",
+    "labels": [
+      "data"
+    ],
+    "goal": "Tell the engineer how to film. Send it early, because footage takes time to collect.",
+    "criteria": [
+      "Covers angle, height, duration, resolution, frame rate and time of day"
+    ],
+    "proposed": [
+      "Sent to the engineer"
+    ],
+    "sources": {
+      "Roadmap: M8": "roadmap.md#phase-3-data-and-scale",
+      "Technical Plan: Plan": "technical-plan.md#plan"
+    }
+  },
+  {
+    "title": "Ask about footage from existing traffic cameras, and the terms",
+    "milestone": "M8",
+    "labels": [
+      "data",
+      "question",
+      "step-1"
+    ],
+    "goal": "Find out whether the engineer can get real camera footage for step 1.",
+    "criteria": [
+      "We know whether he can get footage, from whom and under what terms"
+    ],
+    "proposed": [
+      "The answer is written down in `docs/`"
+    ],
+    "sources": {
+      "Roadmap: M8": "roadmap.md#phase-3-data-and-scale",
+      "Roadmap: Decisions to make": "roadmap.md#decisions-to-make",
+      "Technical Plan: Plan": "technical-plan.md#plan"
+    }
+  },
+  {
+    "title": "Benchmark processing speed: laptop CPU vs free GPU",
+    "milestone": "M9",
+    "labels": [
+      "infra",
+      "pipeline"
+    ],
+    "added": true,
+    "goal": "Learn how much GPU we need before paying for anything.",
+    "criteria": [
+      "One clip is processed on a laptop CPU and on a free GPU, and the speeds are compared"
+    ],
+    "proposed": [
+      "Includes an estimate for a 24-hour recording, marked as an estimate"
+    ],
+    "sources": {
+      "Roadmap: M9": "roadmap.md#phase-3-data-and-scale",
+      "Roadmap: Decisions to make": "roadmap.md#decisions-to-make"
+    }
+  },
+  {
+    "title": "Choose hosting: platform server, video storage, GPU",
+    "milestone": "M9",
+    "labels": [
+      "infra"
+    ],
+    "goal": "Decide where the platform runs and where videos are stored and processed.",
+    "criteria": [
+      "A choice is made for the platform server, the video storage and the GPU",
+      "Raw videos stay in private storage"
+    ],
+    "proposed": [
+      "The decision includes costs and is written down in `docs/`"
+    ],
+    "sources": {
+      "Roadmap: M9": "roadmap.md#phase-3-data-and-scale",
+      "Roadmap: Decisions to make": "roadmap.md#decisions-to-make"
+    }
+  },
+  {
+    "title": "Process hourly camera files",
+    "milestone": "M9",
+    "labels": [
+      "infra",
+      "pipeline",
+      "step-1"
+    ],
+    "goal": "Run the same pipeline once per hourly file.",
+    "criteria": [
+      "Hourly camera files are processed by the same pipeline, one run per file"
+    ],
+    "proposed": [
+      "24 files combine into one daily report",
+      "A failed file can be re-run without counting vehicles twice"
+    ],
+    "sources": {
+      "Roadmap: M9": "roadmap.md#phase-3-data-and-scale",
+      "Technical Plan: Architecture": "technical-plan.md#architecture",
+      "Requirements: Step 1": "requirements.md#step-1-peak-hour-from-a-24-hour-count"
+    }
+  }
+]

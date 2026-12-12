@@ -1,0 +1,22 @@
+name: Research question
+description: Something to find out before deciding or building
+labels: [research, question]
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: Question
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it matters
+      description: Which decision or issue depends on the answer?
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Expected output
+      description: For example, a short note in research/ with cited sources

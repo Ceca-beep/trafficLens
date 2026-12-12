@@ -23,6 +23,7 @@ Land Check is a map-first geographic hazard screening tool for insurance agencie
 | Pull, set up and run the project | [`docs/GETTING_STARTED.md`](docs/GETTING_STARTED.md) |
 | Coolify deployment, rollback and CI | [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) |
 | Task for the agent on the VPS | [`docs/VPS_AGENT_TASK.md`](docs/VPS_AGENT_TASK.md) |
+| Demo features, checklist and pitch deck guide | [`docs/DEMO_CHECKLIST.md`](docs/DEMO_CHECKLIST.md) |
 
 The research report's Lower Olt product, five-week plan and larger architecture are superseded. Use it for scientific method, not scope.
 
@@ -31,7 +32,7 @@ The research report's Lower Olt product, five-week plan and larger architecture 
 - `landcheck/` (repo root) is the satellite-data package. The API in `landcheck/api/` does not call the modules yet.
 - Built: `landcheck/core/` and its tests.
 - Stubs: `landcheck/modules/flood.py`, `ground.py`, `landuse.py`.
-- Skeleton: FastAPI app in `landcheck/api/` with the PRD Section 12 endpoints, and React + MapLibre map in `web/`. The container serves `datasets/pilot-pechea/v3`. Without `LANDCHECK_DATASET_DIR`, the API serves a labelled sample fixture from `landcheck/api/fixtures/sample/`.
+- Skeleton: FastAPI app in `landcheck/api/` with the PRD Section 12 endpoints, and React + MapLibre map in `web/`. The container serves `datasets/pilot-pechea/v5`. Without `LANDCHECK_DATASET_DIR`, the API serves a labelled sample fixture from `landcheck/api/fixtures/sample/`.
 - Not started: working deployment.
 - CI: `.github/workflows/ci.yml` runs on `dev` and `main`. The `ci` stage in `Dockerfile` makes lint and test results visible in Coolify build logs, so keep its `COPY --from=ci` dependency.
 - Before using Sentinel-2 output, read defects D1 and D3 in PRD Section 6.2. `s2.offset_for_item` currently returns the wrong offset for many EOCube items.
@@ -134,6 +135,7 @@ GET /api/v1/layers
 GET /api/v1/zones?bbox=west,south,east,north
 GET /api/v1/zones/{id}
 GET /api/v1/tiles/{layer_id}/{z}/{x}/{y}.mvt
+GET /api/v1/summary
 ```
 
 With `LANDCHECK_AUTH=on`, every `/api/v1` route needs a signed-in account. Accounts live in an SQLite file, with passwords stored only as bcrypt hashes, and creating one needs an invite code derived from `LANDCHECK_INVITE_SEED`. The routes are `POST /auth/signup`, `POST /auth/login`, `POST /auth/logout`, `GET /auth/config`, `GET /api/v1/me`, and with a Google client `/auth/google/login`, `/auth/google/callback` and `POST /auth/google/complete` (PRD Section 12.8, `landcheck/api/auth.py`, `landcheck/api/accounts.py`). `/health` stays public. Sign-in is `off` by default, and CI and the offline demo run with it off.

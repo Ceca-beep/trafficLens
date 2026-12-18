@@ -1,9 +1,12 @@
 [dependency-groups]
-dev = ["pytest==9.2.0", "ruff==0.17.7"]
+platform = ["pydantic==2.14.4", "PyYAML==6.0.5"]
+dev = ["pytest==9.2.0", "ruff==0.17.7", { include-group = "platform" }]
 
 [tool.ruff]
 target-version = "py312"
 line-length = 100
+src = ["platform"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["platform"]

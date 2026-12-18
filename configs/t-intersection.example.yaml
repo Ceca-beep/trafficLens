@@ -1,0 +1,45 @@
+# EXAMPLE ONLY. All coordinates are placeholders: not measured from any video.
+# Format: docs/site-config.md. Points are [x, y] fractions of the frame, from the top-left corner.
+schema_version: 1
+site_id: t-intersection
+view_id: example
+placeholder_coordinates: true
+
+legs:
+  timisoara: {name: Timișoara, side: west}
+  cenad: {name: Cenad, side: east}
+  arad: {name: Arad, side: south}
+
+# Baseline for step 2: one entry and one exit zone per leg.
+zones:
+  - {leg: timisoara, kind: entry, polygon: [[0.0, 0.5], [0.1, 0.5], [0.1, 0.6], [0.0, 0.6]]}
+  - {leg: timisoara, kind: exit, polygon: [[0.0, 0.4], [0.1, 0.4], [0.1, 0.5], [0.0, 0.5]]}
+  - {leg: cenad, kind: entry, polygon: [[0.9, 0.4], [1.0, 0.4], [1.0, 0.5], [0.9, 0.5]]}
+  - {leg: cenad, kind: exit, polygon: [[0.9, 0.5], [1.0, 0.5], [1.0, 0.6], [0.9, 0.6]]}
+  - {leg: arad, kind: entry, polygon: [[0.5, 0.9], [0.6, 0.9], [0.6, 1.0], [0.5, 1.0]]}
+  - {leg: arad, kind: exit, polygon: [[0.4, 0.9], [0.5, 0.9], [0.5, 1.0], [0.4, 1.0]]}
+
+# Step 1. Which way is Sensul 1 is a placeholder too.
+lines:
+  - id: cenad_leg
+    start: [0.8, 0.3]
+    end: [0.8, 0.7]
+    north_up: true
+    directions: {1: westbound, 2: eastbound}
+
+# Optional, for whole-track matching. `path` is optional too.
+movements:
+  - {id: cenad_timisoara, from: cenad, to: timisoara, path: [[0.95, 0.45], [0.05, 0.45]]}
+  - {id: cenad_arad, from: cenad, to: arad, path: [[0.95, 0.45], [0.5, 0.5], [0.45, 0.95]]}
+  - {id: timisoara_cenad, from: timisoara, to: cenad, path: [[0.05, 0.55], [0.95, 0.55]]}
+  - {id: timisoara_arad, from: timisoara, to: arad, path: [[0.05, 0.55], [0.4, 0.6], [0.45, 0.95]]}
+  - {id: arad_timisoara, from: arad, to: timisoara, path: [[0.55, 0.95], [0.5, 0.5], [0.05, 0.45]]}
+  - {id: arad_cenad, from: arad, to: cenad, path: [[0.55, 0.95], [0.6, 0.6], [0.95, 0.55]]}
+
+# Detector class -> category or group id. The final mapping is issue #19.
+class_map:
+  bicycle: bicycle_motorcycle
+  motorcycle: bicycle_motorcycle
+  car: car
+  bus: bus
+  truck: truck

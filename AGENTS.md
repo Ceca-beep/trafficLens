@@ -84,7 +84,8 @@ pytest
 
 [`CONTRIBUTING.md`](CONTRIBUTING.md) has the full rules.
 
-- One branch per issue, from the latest `main`. PRs go only into `main`. Never push to `main` directly.
+- One branch per issue, from the latest `dev`. PRs go into `dev`, which may be unstable.
+- `dev` goes into `main` through a reviewed PR once it is tested. Never push to `dev` or `main` directly.
 - The other teammate reviews. No self-approval.
 - Agents commit, push or open PRs only when asked.
 - Stay in scope of the issue. List other problems in your final message instead of fixing them.

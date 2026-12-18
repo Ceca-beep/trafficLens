@@ -2,7 +2,10 @@
 
 ## Branches
 
-Work from a GitHub issue, on one branch per issue, created from the latest `main`:
+- `main` is the default branch and holds tested work.
+- `dev` holds the current state of the project, for testing. It may be unstable.
+
+Work from a GitHub issue, on one branch per issue, created from the latest `dev`:
 
 | Type | Example |
 | --- | --- |
@@ -14,11 +17,15 @@ The number is the issue number. `chore/m0-setup` was a one-time exception for th
 
 ## Pull requests
 
-1. Open every PR into `main`. Nobody pushes to `main` directly.
-2. Fill in the PR template and link the issue with `Closes #12`.
+1. Open every PR into `dev`. Nobody pushes to `dev` or `main` directly.
+2. Fill in the PR template and link the issue with `Closes #12`. GitHub closes the issue only when the work reaches `main`, so keep that line in the squash commit message.
 3. Wait for CI (ruff and pytest) to pass.
 4. Get one review, from the other teammate. No self-approval.
-5. **Squash merge**, then delete the branch.
+5. **Squash merge** into `dev`, then delete the branch.
+
+### From dev to main
+
+Once `dev` is tested, open a PR from `dev` into `main`. It needs passing CI and a review from the other teammate too. Use a **merge commit**, not a squash, so the two branches keep the same history. Don't delete `dev`.
 
 ## Checks
 

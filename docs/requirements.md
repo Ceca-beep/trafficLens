@@ -37,6 +37,8 @@ The system counts how many vehicles of each category make each of the six possib
 - **Example output:** "In this video, 2 cars went toward Timișoara, and 2 bicycles went from Arad toward Cenad."
 - **Categories:** the default is the 12 categories in the Excel template (see Output format). The engineer still needs to confirm this.
 
+> Repo note (Dec 18, 2026, from Ceca): the engineer agreed that tests can use fewer categories. We propose test groups C, D, E+F, G+H+I+L and J, with the rare K, M and N kept separate and always flagged for review. He hasn't approved the groups yet, and how a group is written into Raport_zilnic.xlsx is still open.
+
 | From | To | Movement | Lane marking in the image |
 | --- | --- | --- | --- |
 | Cenad | Timișoara | Straight | Through lane, westbound |

@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}{{ job.original_name }} – TrafficLens{% endblock %}
+{% block content %}
+<h1>{{ job.original_name }}</h1>
+<p {% if job.is_active %}data-status-url="/jobs/{{ job.id }}/status" data-status="{{ job.status }}"{% endif %}>
+  <span class="status {{ job.status }}">{{ job.status }}</span>
+  {% if job.status == "queued" %}Waiting for its turn.
+  {% elif job.status == "running" %}Processing. You can close this page and come back later.
+  {% elif job.status == "done" %}The sample event log is ready. The results page comes next (issue #11).
+  {% else %}Processing failed.{% endif %}
+</p>
+{% if job.error %}<pre class="error">{{ job.error }}</pre>{% endif %}
+<dl>
+  <dt>Count</dt><dd>{{ count_types[job.count_type] }}</dd>
+  <dt>Uploaded</dt><dd>{{ job.uploaded }}</dd>
+  {% if job.recording_start %}<dt>Recording start</dt><dd>{{ job.recording_start[:16]|replace("T", " ") }}</dd>{% endif %}
+</dl>
+<p><a href="/">Upload another video</a></p>
+{% endblock %}

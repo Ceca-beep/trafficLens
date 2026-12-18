@@ -25,8 +25,8 @@ Do not change these without agreement from both teammates.
 
 - **One pipeline for both steps:** detector → tracker → counting rule → event log → aggregation → Excel report. The review video is also made from the event log. Only the counting rule differs: a line for step 1, entry/exit zones for step 2.
 - **Two contracts** connect the platform, the pipeline and the reports:
-  - **Event log:** one row per vehicle, with id, time, category, from and to. Save the log, not only the totals.
-  - **Site config:** one file per site, with lines, zones, leg names and the class map. These values never go in code.
+  - **Event log:** one row per vehicle, with id, time and category, plus from and to (step 2) or direction (step 1). Save the log, not only the totals. Format: [`docs/event-log.md`](docs/event-log.md).
+  - **Site config:** one file per camera view, with lines, zones, leg names, optional movements and the class map. These values never go in code. Format: [`docs/site-config.md`](docs/site-config.md).
 - If a contract must change, update the docs and every part that uses it in the same PR.
 - **Pretrained models first.** Fine-tune only where measured errors show it is needed.
 - **Measure accuracy against a hand count,** per movement and per category, not only with mAP.
@@ -78,7 +78,10 @@ Python 3.12 and pip 25.1 or newer:
 pip install --group dev
 ruff check .
 pytest
+uvicorn trafficlens_web.app:create_app --factory --app-dir platform
 ```
+
+The last one runs the platform at <http://127.0.0.1:8000>. See [`platform/README.md`](platform/README.md).
 
 ## Git workflow
 

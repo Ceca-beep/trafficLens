@@ -5,7 +5,7 @@ a { color: var(--accent); }
 .sample { margin: 0; padding: .5rem 1rem; background: #ffe066; text-align: center; }
 header { padding: .75rem 1rem; border-bottom: 1px solid var(--line); }
 header a { color: inherit; font-weight: 700; text-decoration: none; }
-main { max-width: 60rem; margin: 0 auto; padding: 1rem; }
+main { max-width: 90rem; margin: 0 auto; padding: 1rem; }
 h1 { font-size: 1.5rem; overflow-wrap: anywhere; }
 h2 { margin-top: 2.5rem; font-size: 1.2rem; }
 form { max-width: 30rem; }
@@ -27,3 +27,15 @@ td:first-child { overflow-wrap: anywhere; }
 .status.failed { background: #fad4d0; }
 dt { color: var(--muted); font-size: .9rem; }
 dd { margin: 0 0 .75rem; }
+h3 { margin-top: 2rem; font-size: 1rem; }
+.counts { font-variant-numeric: tabular-nums; }
+.counts th, .counts td { padding: .35rem .5rem; text-align: right; vertical-align: bottom; }
+.counts thead th { min-width: 5.5rem; font-size: .8rem; line-height: 1.25; }
+.counts th:first-child { position: sticky; left: 0; min-width: 0; background: #fff; text-align: left; white-space: nowrap; }
+.counts tbody th { font-weight: 400; }
+.counts .letter { display: block; color: var(--muted); }
+.counts .total, .counts .sum th, .counts .sum td { font-weight: 700; }
+.counts .sum th, .counts .sum td { border-top: 2px solid var(--text); }
+.counts .zero { color: var(--muted); }
+.counts .peak-row th, .counts .peak-row td { background: #fff3bf; }
+.counts.narrow { width: auto; }

@@ -1,5 +1,6 @@
 """The web app. How to run it: platform/README.md."""
 
+import logging
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from pathlib import Path
@@ -12,9 +13,13 @@ from fastapi.templating import Jinja2Templates
 from starlette.concurrency import run_in_threadpool
 from starlette.datastructures import UploadFile
 
+from trafficlens_contracts.event_log import read_event_log
+from trafficlens_contracts.site_config import load_site_config
+
 from .jobs import Job, JobStore, Worker
 from .mock_pipeline import MockPipeline
 from .pipeline import Pipeline
+from .results import hourly_results, movement_results, review_count
 from .settings import Settings
 from .uploads import (
     VIDEO_TYPES,
@@ -24,6 +29,8 @@ from .uploads import (
     parse_recording_start,
     save_video,
 )
+
+logger = logging.getLogger(__name__)
 
 HERE = Path(__file__).parent
 COUNT_TYPES = {"movement": "Step 2: turning movements", "line": "Step 1: peak hour"}
@@ -66,6 +73,23 @@ def create_app(settings: Settings | None = None, pipeline: Pipeline | None = Non
             raise HTTPException(404, "This job does not exist.")
         return job
 
+    def results_context(job: Job) -> dict:
+        """Calculate the results from the event log on every visit. Nothing is stored."""
+        try:
+            log = read_event_log(store.folder(job.id))
+            site = load_site_config(settings.site_config)
+            log.check_site(site)
+            if log.run.count_type == "movement":
+                results = {"movements": movement_results(log, site)}
+            else:
+                [line] = [line for line in site.lines if line.id == log.run.line_id]
+                headings = {d: f"Direction {d} (Sensul {d}), {line.directions[d]}" for d in (1, 2)}
+                results = {"hourly": hourly_results(log), "headings": headings}
+        except (OSError, ValueError) as error:
+            logger.exception("Can't show the results of job %s", job.id)
+            return {"results_error": str(error)}
+        return {"log": log, "review": review_count(log)} | results
+
     def add_job(video: object, count_type: object, recording_start: object) -> str:
         if not isinstance(video, UploadFile) or not video.filename:
             raise UploadError("Choose a video file.")
@@ -104,7 +128,9 @@ def create_app(settings: Settings | None = None, pipeline: Pipeline | None = Non
 
     @app.get("/jobs/{job_id}", response_class=HTMLResponse)
     def job_page(request: Request, job_id: str) -> Response:
-        return templates.TemplateResponse(request, "job.html", {"job": find_job(job_id)})
+        job = find_job(job_id)
+        context = {"job": job} | (results_context(job) if job.status == "done" else {})
+        return templates.TemplateResponse(request, "job.html", context)
 
     @app.get("/jobs/{job_id}/status")
     def job_status(job_id: str) -> dict[str, str]:

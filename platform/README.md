@@ -29,6 +29,13 @@ In PowerShell: `$env:TRAFFICLENS_MAX_UPLOAD_MB = "4096"`, then start it.
 1. An upload is checked: MP4, MOV, AVI or MKV, by name and by the first bytes of the file, and the size limit. The video is stored as `data/jobs/<job id>/video.<type>`. The original name is only shown, never used as a path.
 2. One background worker runs the jobs in order: `queued`, `running`, then `done` or `failed`. After a restart, queued jobs run, and a job that was running is marked failed.
 3. The pipeline writes the event log into the job's folder. A job is `done` only if that log is valid.
+4. The job page shows the results, calculated from the event log on every visit by `results.py`. No count is stored.
+
+**Step 2** shows the six movements by category with totals. U-turns and incomplete tracks have their own rows below them, so no vehicle is left out.
+
+**Step 1** shows the peak hour, the hourly totals, and each direction by category, with the 24 rows of the template (06–07 to 05–06). The peak hour is the row with the highest total for both directions combined. If several rows tie, all are shown.
+
+If a log uses a group such as `truck`, the group gets its own column. Its count is not split between the template's categories.
 
 The pipeline is a function, described in `trafficlens_web/pipeline.py`. For now it is `mock_pipeline.py`, which **never looks at the video** and writes made-up events marked as sample data. Step 1 always gets 24 made-up hours, whatever the length of the video.
 

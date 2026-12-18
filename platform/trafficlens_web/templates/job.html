@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% import "results.html" as results %}
 {% block title %}{{ job.original_name }} – TrafficLens{% endblock %}
 {% block content %}
 <h1>{{ job.original_name }}</h1>
@@ -6,7 +7,7 @@
   <span class="status {{ job.status }}">{{ job.status }}</span>
   {% if job.status == "queued" %}Waiting for its turn.
   {% elif job.status == "running" %}Processing. You can close this page and come back later.
-  {% elif job.status == "done" %}The sample event log is ready. The results page comes next (issue #11).
+  {% elif job.status == "done" %}Processing finished.
   {% else %}Processing failed.{% endif %}
 </p>
 {% if job.error %}<pre class="error">{{ job.error }}</pre>{% endif %}
@@ -15,5 +16,12 @@
   <dt>Uploaded</dt><dd>{{ job.uploaded }}</dd>
   {% if job.recording_start %}<dt>Recording start</dt><dd>{{ job.recording_start[:16]|replace("T", " ") }}</dd>{% endif %}
 </dl>
+{% if results_error %}<p class="error" role="alert">The results can't be shown. {{ results_error }}</p>{% endif %}
+{% if log %}
+<h2>Results{% if log.run.is_sample %} (sample data){% endif %}</h2>
+<p>{{ log.events|length }} vehicle{{ "" if log.events|length == 1 else "s" }} in the event log, {{ review }} to review by hand.</p>
+{% if movements %}{{ results.movement_tables(movements) }}{% endif %}
+{% if hourly %}{{ results.hourly_tables(hourly, headings) }}{% endif %}
+{% endif %}
 <p><a href="/">Upload another video</a></p>
 {% endblock %}

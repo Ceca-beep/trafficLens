@@ -1,14 +1,12 @@
 import threading
-import time
 from collections import Counter
 from datetime import datetime
 
 import pytest
-from fastapi.testclient import TestClient
+from web_helpers import AVI, MB, MKV, MOV, MP4, client, upload, wait_for
 
 from trafficlens_contracts.event_log import read_event_log
 from trafficlens_contracts.site_config import load_site_config
-from trafficlens_web.app import create_app
 from trafficlens_web.jobs import INTERRUPTED, JobStore
 from trafficlens_web.mock_pipeline import (
     CLIP_INCOMPLETE,
@@ -18,38 +16,6 @@ from trafficlens_web.mock_pipeline import (
 )
 from trafficlens_web.pipeline import PipelineInput
 from trafficlens_web.settings import Settings
-
-# Only file signatures, no footage.
-MP4 = b"\x00\x00\x00\x18ftypmp42" + b"\x00" * 100
-MOV = b"\x00\x00\x00\x08wide" + b"\x00" * 100
-AVI = b"RIFF\x00\x00\x00\x00AVI " + b"\x00" * 100
-MKV = b"\x1a\x45\xdf\xa3" + b"\x00" * 100
-MB = 1024 * 1024
-
-
-@pytest.fixture
-def settings(tmp_path):
-    return Settings(data_dir=tmp_path / "data", max_upload_mb=1)
-
-
-def client(settings, pipeline=None):
-    return TestClient(create_app(settings, pipeline or MockPipeline(seconds=0, seed=1)))
-
-
-def upload(web, name="clip.mp4", content=MP4, **fields):
-    fields = {"count_type": "movement", "recording_start": ""} | fields
-    return web.post("/jobs", files={"video": (name, content)}, data=fields)
-
-
-def wait_for(web, url, *statuses):
-    deadline = time.monotonic() + 10
-    while time.monotonic() < deadline:
-        status = web.get(f"{url}/status").json()["status"]
-        if status in statuses:
-            return status
-        time.sleep(0.01)
-    pytest.fail(f"the job is still {status}")
-
 
 # Upload and job status
 

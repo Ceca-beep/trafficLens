@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}TrafficLens{% endblock %}</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <p class="sample"><strong>Sample data.</strong> This version doesn't analyse videos. All counts are made up.</p>
+  <header><a href="/">TrafficLens</a></header>
+  <main>{% block content %}{% endblock %}</main>
+</body>
+</html>

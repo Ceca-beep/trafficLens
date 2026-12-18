@@ -13,4 +13,17 @@ TrafficLens counts vehicles from video by category and direction, replacing a tr
 | [configs/](configs/) | One config per site | shared |
 | [docs/](docs/) | Requirements, plan, roadmap and data rules | shared |
 
+## Run the platform
+
+With Python 3.12 and pip 25.1 or newer, from the repo root:
+
+```bash
+pip install --group platform
+uvicorn trafficlens_web.app:create_app --factory --app-dir platform
+```
+
+Open <http://127.0.0.1:8000>. It doesn't analyse videos yet: **all counts are made-up sample data.** Settings are in [platform/README.md](platform/README.md).
+
+## Contribute
+
 Start with [docs/](docs/) and [CONTRIBUTING.md](CONTRIBUTING.md). Videos never go into git: see [docs/data.md](docs/data.md).

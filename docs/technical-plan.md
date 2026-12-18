@@ -45,6 +45,8 @@ flowchart LR
     E --> R["Review video<br/>overlays to spot errors"]
 ```
 
+> Repo note (Dec 18, 2026): the exact formats are now in [event-log.md](event-log.md) and [site-config.md](site-config.md). The event log has a direction column for step 1, there is one site config per camera view, and unclear vehicles are kept and flagged for review.
+
 Two design rules:
 
 - **Site settings live in a config file, not in code.** This covers line and zone coordinates, leg names and the class mapping. A new intersection needs a new config, not new code.

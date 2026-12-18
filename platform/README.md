@@ -17,12 +17,7 @@ uvicorn trafficlens_web.app:create_app --factory --app-dir platform
 
 Open <http://127.0.0.1:8000>. The platform has no login, so keep it on this address. Run it as a single process, without `--workers`.
 
-| Environment variable | Default | Meaning |
-| --- | --- | --- |
-| `TRAFFICLENS_DATA_DIR` | `data/` in the repo | Where videos, event logs and the job list are stored |
-| `TRAFFICLENS_MAX_UPLOAD_MB` | `2048` | Largest video accepted |
-
-In PowerShell: `$env:TRAFFICLENS_MAX_UPLOAD_MB = "4096"`, then start it.
+**Settings** are environment variables, listed in [.env.example](../.env.example): the Excel template, the columns for category groups, the data folder and the upload limit. To use them, copy `.env.example` to `.env`, edit it, and add `--env-file .env` to the command.
 
 ## How it works
 
@@ -40,6 +35,17 @@ If a log uses a group such as `truck`, the group gets its own column. Its count 
 The pipeline is a function, described in `trafficlens_web/pipeline.py`. For now it is `mock_pipeline.py`, which **never looks at the video** and writes made-up events marked as sample data. Step 1 always gets 24 made-up hours, whatever the length of the video.
 
 Videos stay in `data/` until you delete them. While uploading, a video also takes the same space again in the system's temp folder.
+
+## Exports
+
+- **CSV**, for both steps: the same numbers as the page. It is separated by semicolons, because the engineer's Excel is set to Romanian, and encoded as UTF-8 with a byte-order mark. If another Excel puts everything in one column, open it with Data > From Text/CSV. The event log, `events.csv`, still uses commas.
+- **Excel**, for step 1 only: a filled copy of `Raport_zilnic.xlsx`. Set its path in `TRAFFICLENS_TEMPLATE`. How step 2 fits the template is still open with the engineer.
+
+openpyxl removes the template's pictograms when it saves, so `excel_export.py` changes only the counts and the stored SUM results, in the XML of the two sheets. A template with another layout is refused.
+
+A log that uses a group such as `truck` is refused until `TRAFFICLENS_GROUP_COLUMNS` names a template column for it. The whole group count then goes into that column.
+
+Sample data is marked in the file name, in cell A2 of both Excel sheets and in the CSV's last column.
 
 ## Contracts
 

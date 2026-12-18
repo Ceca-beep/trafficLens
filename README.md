@@ -22,7 +22,7 @@ pip install --group platform
 uvicorn trafficlens_web.app:create_app --factory --app-dir platform
 ```
 
-Open <http://127.0.0.1:8000>. It doesn't analyse videos yet: **all counts are made-up sample data.** Settings are in [platform/README.md](platform/README.md).
+Open <http://127.0.0.1:8000>. It doesn't analyse videos yet: **all counts are made-up sample data.** Settings, including the Excel template, are in [platform/README.md](platform/README.md).
 
 ## Contribute
 

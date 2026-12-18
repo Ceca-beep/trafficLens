@@ -15,7 +15,7 @@ from trafficlens_web.mock_pipeline import (
     MockPipeline,
 )
 from trafficlens_web.pipeline import PipelineInput
-from trafficlens_web.settings import Settings
+from trafficlens_web.settings import REPO, Settings
 
 # Upload and job status
 
@@ -215,15 +215,44 @@ def test_mock_movement_count_has_every_kind_of_row(tmp_path):
 # Settings
 
 
-def test_settings_from_the_environment(monkeypatch, tmp_path):
-    monkeypatch.delenv("TRAFFICLENS_DATA_DIR", raising=False)
-    monkeypatch.delenv("TRAFFICLENS_MAX_UPLOAD_MB", raising=False)
+ENVIRONMENT = ("DATA_DIR", "MAX_UPLOAD_MB", "TEMPLATE", "GROUP_COLUMNS")
+
+
+@pytest.mark.parametrize("empty", [False, True])
+def test_default_settings(monkeypatch, empty):
+    for name in ENVIRONMENT:
+        if empty:  # as in .env.example
+            monkeypatch.setenv(f"TRAFFICLENS_{name}", "")
+        else:
+            monkeypatch.delenv(f"TRAFFICLENS_{name}", raising=False)
     assert Settings.from_env() == Settings()
     assert Settings().max_upload_bytes == 2 * 1024**3
-    monkeypatch.setenv("TRAFFICLENS_DATA_DIR", str(tmp_path))
-    monkeypatch.setenv("TRAFFICLENS_MAX_UPLOAD_MB", "10")
-    assert Settings.from_env() == Settings(data_dir=tmp_path, max_upload_mb=10)
-    for bad in ("0", "-1", "2GB", ""):
-        monkeypatch.setenv("TRAFFICLENS_MAX_UPLOAD_MB", bad)
-        with pytest.raises(ValueError, match="whole number"):
-            Settings.from_env()
+
+
+def test_settings_from_the_environment(monkeypatch, tmp_path):
+    values = (str(tmp_path), "10", str(tmp_path / "a.xlsx"), "light_vehicle=F, truck=G")
+    for name, value in zip(ENVIRONMENT, values, strict=True):
+        monkeypatch.setenv(f"TRAFFICLENS_{name}", value)
+    assert Settings.from_env() == Settings(
+        data_dir=tmp_path,
+        max_upload_mb=10,
+        template=tmp_path / "a.xlsx",
+        group_columns={"light_vehicle": "F", "truck": "G"},
+    )
+
+
+@pytest.mark.parametrize(
+    ("name", "value"),
+    [("MAX_UPLOAD_MB", bad) for bad in ("0", "-1", "2GB")]
+    + [("GROUP_COLUMNS", bad) for bad in ("truck", "truck=D", "car=D", "truck=G,truck=H")],
+)
+def test_invalid_settings(monkeypatch, name, value):
+    monkeypatch.setenv(f"TRAFFICLENS_{name}", value)
+    with pytest.raises(ValueError, match=f"TRAFFICLENS_{name}"):
+        Settings.from_env()
+
+
+def test_env_example_lists_every_setting():
+    text = (REPO / ".env.example").read_text(encoding="utf-8")
+    listed = [line.partition("=")[0] for line in text.splitlines() if line.startswith("TRAFF")]
+    assert sorted(listed) == sorted(f"TRAFFICLENS_{name}" for name in ENVIRONMENT)

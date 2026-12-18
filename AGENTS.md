@@ -35,6 +35,7 @@ Do not change these without agreement from both teammates.
 
 - **Always fill a copy of `Raport_zilnic.xlsx`. Never rebuild it** and never edit the original. Rows 4–5 hold pictograms stored as in-cell pictures.
 - **Do not save the template with openpyxl.** Tested with 3.1.5 on Dec 12, 2026: load and save removed all 22 images, even on a copy. Reading with openpyxl is fine.
+- The export edits only the cell values in the sheet XML, with lxml: `platform/trafficlens_web/excel_export.py`. Checked in Excel for the web on Dec 18, 2026: no repair message, pictograms on both sheets.
 - Every export needs a test that the pictograms are still in the output file.
 - Keep the SUM formulas (column O and row 30) and the Romanian category names exactly as in the template.
 - The sample numbers in the template are not ground truth. Their videos no longer exist.

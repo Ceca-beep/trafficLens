@@ -39,3 +39,4 @@ h3 { margin-top: 2rem; font-size: 1rem; }
 .counts .zero { color: var(--muted); }
 .counts .peak-row th, .counts .peak-row td { background: #fff3bf; }
 .counts.narrow { width: auto; }
+.downloads a { margin-right: 1.5rem; }

@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% import "results.html" as results %}
+{% block title %}{{ job.original_name }} – TrafficLens{% endblock %}
+{% block content %}
+<h1>{{ job.original_name }}</h1>
+<p {% if job.is_active %}data-status-url="/jobs/{{ job.id }}/status" data-status="{{ job.status }}"{% endif %}>
+  <span class="status {{ job.status }}">{{ job.status }}</span>
+  {% if job.status == "queued" %}Waiting for its turn.
+  {% elif job.status == "running" %}Processing. You can close this page and come back later.
+  {% elif job.status == "done" %}Processing finished.
+  {% else %}Processing failed.{% endif %}
+</p>
+{% if job.error %}<pre class="error">{{ job.error }}</pre>{% endif %}
+<dl>
+  <dt>Count</dt><dd>{{ count_types[job.count_type] }}</dd>
+  <dt>Uploaded</dt><dd>{{ job.uploaded }}</dd>
+  {% if job.recording_start %}<dt>Recording start</dt><dd>{{ job.recording_start[:16]|replace("T", " ") }}</dd>{% endif %}
+</dl>
+{% if export_error %}<p class="error" role="alert">The export failed. {{ export_error }}</p>{% endif %}
+{% if results_error %}<p class="error" role="alert">The results can't be shown. {{ results_error }}</p>{% endif %}
+{% if log %}
+<h2>Results{% if log.run.is_sample %} (sample data){% endif %}</h2>
+<p>{{ log.events|length }} vehicle{{ "" if log.events|length == 1 else "s" }} in the event log, {{ review }} to review by hand.</p>
+<p class="downloads">
+  <a href="/jobs/{{ job.id }}/export.csv">Download CSV</a>
+  {% if hourly and not excel_problem %}<a href="/jobs/{{ job.id }}/export.xlsx">Download Excel (Raport_zilnic)</a>{% endif %}
+</p>
+{% if excel_problem %}<p class="hint">Excel export isn't available. {{ excel_problem }}</p>{% endif %}
+{% if movements %}{{ results.movement_tables(movements) }}{% endif %}
+{% if hourly %}{{ results.hourly_tables(hourly, headings) }}{% endif %}
+{% endif %}
+<p><a href="/">Upload another video</a></p>
+{% endblock %}

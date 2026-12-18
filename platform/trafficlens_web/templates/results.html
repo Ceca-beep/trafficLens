@@ -1,0 +1,95 @@
+{% macro header(columns, first) %}
+<thead>
+  <tr>
+    <th scope="col">{{ first }}</th>
+    {% for column in columns %}
+    <th scope="col"><span class="letter">{{ column.template_columns }}</span> {{ column.name }}</th>
+    {% endfor %}
+    <th scope="col">Total</th>
+  </tr>
+</thead>
+{% endmacro %}
+
+{% macro row(item, class="") %}
+<tr {% if class %}class="{{ class }}"{% endif %}>
+  <th scope="row">{{ item.label }}</th>
+  {% for count in item.counts %}<td {% if not count %}class="zero"{% endif %}>{{ count }}</td>{% endfor %}
+  <td class="total">{{ item.total }}</td>
+</tr>
+{% endmacro %}
+
+{% macro movement_tables(results) %}
+<h3>Movements by category</h3>
+<div class="scroll" tabindex="0" role="region" aria-label="Movements by category">
+<table class="counts">
+  {{ header(results.columns, "Movement") }}
+  <tbody>
+    {% for item in results.movements %}{{ row(item) }}{% endfor %}
+    {{ row(results.movements_total, "sum") }}
+    {{ row(results.u_turns) }}
+    {{ row(results.incomplete) }}
+    {{ row(results.everything, "sum") }}
+  </tbody>
+</table>
+</div>
+<p class="hint">Incomplete: the vehicle was seen, but not where it came from or where it went.</p>
+{% endmacro %}
+
+{% macro hourly_tables(results, headings) %}
+<h3>Peak hour</h3>
+{% for index in results.peaks %}
+<p class="peak">
+  <strong>{{ results.both[index].label }}</strong> with {{ results.both[index].total }} vehicles:
+  {{ results.directions[1][index].total }} in direction 1 and {{ results.directions[2][index].total }} in direction 2
+</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Peak hour {{ results.both[index].label }} by category">
+<table class="counts">
+  {{ header(results.columns, "Direction") }}
+  <tbody>
+    {% for direction in (1, 2) %}
+    {{ row({"label": "Direction " ~ direction, "counts": results.directions[direction][index].counts, "total": results.directions[direction][index].total}) }}
+    {% endfor %}
+    {{ row({"label": "Both", "counts": results.both[index].counts, "total": results.both[index].total}, "sum") }}
+  </tbody>
+</table>
+</div>
+{% else %}
+<p>No vehicles were counted.</p>
+{% endfor %}
+{% if results.peaks|length > 1 %}<p class="hint">These hours have the same total.</p>{% endif %}
+
+<h3>Hourly totals</h3>
+<table class="counts narrow">
+  <thead><tr><th scope="col">Hour</th><th scope="col">Direction 1</th><th scope="col">Direction 2</th><th scope="col">Both</th></tr></thead>
+  <tbody>
+    {% for item in results.both %}
+    <tr {% if loop.index0 in results.peaks %}class="peak-row"{% endif %}>
+      <th scope="row">{{ item.label }}</th>
+      <td>{{ results.directions[1][loop.index0].total }}</td>
+      <td>{{ results.directions[2][loop.index0].total }}</td>
+      <td class="total">{{ item.total }}</td>
+    </tr>
+    {% endfor %}
+    <tr class="sum">
+      <th scope="row">TOTAL</th>
+      <td>{{ results.direction_totals[1].total }}</td>
+      <td>{{ results.direction_totals[2].total }}</td>
+      <td class="total">{{ results.both_total.total }}</td>
+    </tr>
+  </tbody>
+</table>
+<p class="hint">A 0 can also mean that the hour wasn't recorded.</p>
+
+{% for direction in (1, 2) %}
+<h3>{{ headings[direction] }} by category</h3>
+<div class="scroll" tabindex="0" role="region" aria-label="{{ headings[direction] }} by category">
+<table class="counts">
+  {{ header(results.columns, "Hour") }}
+  <tbody>
+    {% for item in results.directions[direction] %}{{ row(item, "peak-row" if loop.index0 in results.peaks else "") }}{% endfor %}
+    {{ row(results.direction_totals[direction], "sum") }}
+  </tbody>
+</table>
+</div>
+{% endfor %}
+{% endmacro %}

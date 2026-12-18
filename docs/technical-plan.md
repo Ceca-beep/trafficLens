@@ -45,6 +45,8 @@ flowchart LR
     E --> R["Review video<br/>overlays to spot errors"]
 ```
 
+> Repo note (Dec 18, 2026): the exact formats are now in [event-log.md](event-log.md) and [site-config.md](site-config.md). The event log has a direction column for step 1, there is one site config per camera view, and unclear vehicles are kept and flagged for review.
+
 Two design rules:
 
 - **Site settings live in a config file, not in code.** This covers line and zone coordinates, leg names and the class mapping. A new intersection needs a new config, not new code.
@@ -64,7 +66,7 @@ The stack is Python end to end, built around Ultralytics YOLO. It needs no custo
 | Compute | Laptop for small tests; Colab or Kaggle GPU for full videos | Free |
 | Later: hourly files | FastAPI + job queue + Docker, run locally or in the cloud | Decided once accuracy is proven |
 
-> Repo note (Dec 12, 2026): the "Data and Excel" row is wrong about pictograms. Loading and saving the template with openpyxl 3.1.5 removed all 22 embedded images. The export needs another way to write into the copy.
+> Repo note (Dec 12, 2026): the "Data and Excel" row is wrong about pictograms. Loading and saving the template with openpyxl 3.1.5 removed all 22 embedded images. The export needs another way to write into the copy. Solved on Dec 18, 2026: it edits only the cell values in the sheet XML, with lxml.
 
 **Licensing:** Ultralytics is licensed under AGPL-3.0 or a paid Enterprise license. That's fine for a student prototype. If the engineer's company will use the system commercially, we need to settle this early, or switch to a detector with a permissive license (for example RT-DETR from its original repository).
 

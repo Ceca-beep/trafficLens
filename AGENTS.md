@@ -78,7 +78,10 @@ Python 3.12 and pip 25.1 or newer:
 pip install --group dev
 ruff check .
 pytest
+uvicorn trafficlens_web.app:create_app --factory --app-dir platform
 ```
+
+The last one runs the platform at <http://127.0.0.1:8000>. See [`platform/README.md`](platform/README.md).
 
 ## Git workflow
 

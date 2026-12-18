@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Count vehicles from a video</h1>
+<p class="error" id="upload-error" role="alert" {% if not error %}hidden{% endif %}>{{ error or "" }}</p>
+<form id="upload" action="/jobs" method="post" enctype="multipart/form-data"
+      data-max-bytes="{{ max_bytes }}" data-too-large="{{ too_large }}">
+  <label for="video">Video</label>
+  <input type="file" id="video" name="video" accept="{{ video_types }}" required aria-describedby="video-hint">
+  <p class="hint" id="video-hint">MP4, MOV, AVI or MKV, up to {{ max_mb }} MB</p>
+
+  <fieldset>
+    <legend>What to count</legend>
+    {% for value, label in count_types.items() %}
+    <label><input type="radio" name="count_type" value="{{ value }}" {% if loop.first %}checked{% endif %}> {{ label }}</label>
+    {% endfor %}
+  </fieldset>
+
+  <label for="recording_start">Recording start, local time</label>
+  <input type="datetime-local" id="recording_start" name="recording_start" aria-describedby="start-hint">
+  <p class="hint" id="start-hint">Required for step 1</p>
+
+  <button>Upload</button>
+</form>
+
+<h2>Videos</h2>
+{% if jobs %}
+<div class="scroll">
+<table>
+  <thead><tr><th>Video</th><th>Count</th><th>Uploaded</th><th>Status</th></tr></thead>
+  <tbody>
+  {% for job in jobs %}
+    <tr>
+      <td><a href="/jobs/{{ job.id }}">{{ job.original_name }}</a></td>
+      <td>{{ count_types[job.count_type] }}</td>
+      <td>{{ job.uploaded }}</td>
+      <td><span class="status {{ job.status }}">{{ job.status }}</span></td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% else %}
+<p>No videos yet.</p>
+{% endif %}
+{% endblock %}

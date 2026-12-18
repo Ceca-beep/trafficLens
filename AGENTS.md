@@ -48,14 +48,40 @@ Do not change these without agreement from both teammates.
 | `pipeline/` | shared |
 | `configs/`, `docs/`, `.github/`, root files | shared |
 
-Rules for orchestrated agents:
+## Agent orchestration
 
-- **Write only in your assigned folders.** Reading elsewhere is fine.
-- **Briefs in:** each worker starts from a written brief file that names its task and the folders it may write to.
-- **Reports out:** each worker reports back in a file, not only in chat.
-- If the task needs a change outside your folders, put it in the report instead of making it.
+madabotos's orchestrator runs worker agents in herdr workspaces. Workers get a written brief and answer with a written report, so work survives restarts and usage limits.
 
-Where brief and report files live is not decided yet. Until it is, the brief must name the report path.
+```text
+.agents/HANDOFF.md          Orchestrator state: workers, what is done, what is next. Timestamped updates.
+.agents/briefs/_common.md   Rules every worker shares: branch, owned files, checks, report format.
+.agents/briefs/<name>.md    One brief per worker: mission, files it may write, checks to run, report path, when it is done.
+.agents/<name>.md           The worker's report.
+.agents/research/           Research notes. Research workers write only here.
+```
+
+`.agents/` is gitignored. Anything worth keeping moves into `docs/` or `research/` through a PR.
+
+**Orchestrator**
+
+- Write the brief before starting a worker.
+- Never give two workers the same file. A change to the event log or site-config schema goes to one worker only.
+- Review every report before marking a task done, and record it in `HANDOFF.md`.
+- When the user changes a decision, append a dated `## Change` section to the affected brief and tell the worker.
+- Record the user's standing instructions in `HANDOFF.md` (for example "no commits until I say so").
+
+**Workers**
+
+- Read your brief and `_common.md` first, then the docs they name.
+- **Write only in the files and folders your brief names.** Reading elsewhere is fine. If another file must change, put it in your report and stop on that point.
+- Several workers can share one working tree. Never run `git stash`, `checkout`, `restore`, `reset` or `clean`, never switch branches, and never format or lint-fix the whole repo. Run `ruff` only on your own files.
+- No commits, push, PRs or issue posts unless your brief says so.
+- Every change gets a test that fails without it. Never skip or weaken a test to get green.
+- One heavy job at a time (video processing, training).
+- No downloads bigger than 50 MB without asking, and nothing downloaded goes into the repo.
+- When done, write the report: what changed (`file:line`), how you verified it (exact commands and results), what still needs a live check, and issues for other owners. Then reply with a 5-line summary and stop.
+
+**Research workers** write only under `.agents/research/` or `research/`. For every tool, dataset or product, record the URL, the licence (read from the source, not a search snippet), the price, what it counts, and any accuracy figure marked as claimed. Mark estimates as estimates.
 
 ## Data, privacy and security
 

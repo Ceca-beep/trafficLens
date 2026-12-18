@@ -48,3 +48,6 @@ coverage/
 Thumbs.db
 .idea/
 .vscode/
+
+# Agent orchestration: briefs, reports, handoff (see AGENTS.md)
+.agents/

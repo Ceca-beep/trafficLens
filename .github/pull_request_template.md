@@ -6,7 +6,7 @@ Closes #
 
 ## Checklist
 
-- [ ] Branch is named `feat/`, `fix/` or `docs/` + `<issue#>-short-name`, and targets `main`
+- [ ] Branch is named `feat/`, `fix/` or `docs/` + `<issue#>-short-name`, and targets `dev`
 - [ ] `ruff check .` and `pytest` pass
 - [ ] No videos, model weights, secrets or unblurred frames
 - [ ] Event log and site config formats are unchanged, or docs and all users are updated here
